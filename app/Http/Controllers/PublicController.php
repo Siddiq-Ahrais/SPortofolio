@@ -8,22 +8,24 @@ use App\Models\Experience;
 class PublicController extends Controller
 {
     /**
-     * Homepage — shows featured projects & all experiences.
+     * Homepage — static portfolio page with hardcoded GitHub data.
+     * No database dependency for the public-facing homepage.
      */
     public function home()
     {
-        $featuredProjects = Project::featured()->ordered()->get();
-        $experiences      = Experience::chronological()->get();
-
-        return view('public.home', compact('featuredProjects', 'experiences'));
+        return view('public.home');
     }
 
     /**
-     * All projects page.
+     * All projects page (future use — database driven).
      */
     public function projects()
     {
-        $projects = Project::ordered()->get();
+        try {
+            $projects = Project::ordered()->get();
+        } catch (\Exception $e) {
+            $projects = collect();
+        }
 
         return view('public.projects', compact('projects'));
     }
