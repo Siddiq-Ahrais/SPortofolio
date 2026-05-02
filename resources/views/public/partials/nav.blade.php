@@ -1,4 +1,4 @@
-<nav class="nav" id="navbar">
+<nav x-data="navbar" :class="{ 'scrolled': scrolled }" class="nav" id="navbar">
     <div class="nav-inner">
         <a href="/" class="nav-brand">S<span>.</span>Portfolio</a>
         <ul class="nav-links">

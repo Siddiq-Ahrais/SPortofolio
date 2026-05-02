@@ -8,16 +8,24 @@ use App\Models\Experience;
 class PublicController extends Controller
 {
     /**
-     * Homepage — static portfolio page with hardcoded GitHub data.
-     * No database dependency for the public-facing homepage.
+     * Homepage — shows projects & experiences from database.
+     * Falls back gracefully if DB is unavailable.
      */
     public function home()
     {
-        return view('public.home');
+        try {
+            $projects    = Project::ordered()->get();
+            $experiences = Experience::chronological()->get();
+        } catch (\Exception $e) {
+            $projects    = collect();
+            $experiences = collect();
+        }
+
+        return view('public.home', compact('projects', 'experiences'));
     }
 
     /**
-     * All projects page (future use — database driven).
+     * All projects page.
      */
     public function projects()
     {

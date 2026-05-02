@@ -1,5 +1,6 @@
 /* ===== Reset & Variables ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[x-cloak] { display: none !important; }
 
 :root {
     --bg: #07070a;
@@ -160,7 +161,7 @@ img { max-width: 100%; display: block; }
 .nav-cta {
     padding: 8px 20px !important;
     background: var(--accent-glow) !important;
-    border: 1px solid rgba(139, 92, 246, 0.3) !important;
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
     border-radius: var(--radius-xs) !important;
     color: var(--accent-light) !important;
 }
